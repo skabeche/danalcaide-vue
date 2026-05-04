@@ -156,6 +156,9 @@
         onReverseComplete: () => {
           gsap.set(skillsContentRef.value, { autoAlpha: 0 });
         }
+      })
+      .to(skillsRef.value, {
+        delay: .05, // Add a slight delay to allow the scroll animation to finish
       });
-  });
+  })
 </script>
