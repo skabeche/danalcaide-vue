@@ -7,9 +7,12 @@
       <div class="grass-plants absolute bottom-0 bg-grass-plants w-full h-[120px] bg-position-[-10px_bottom] bg-no-repeat pointer-events-none"></div>
       <div class="grass-plants absolute bottom-0 bg-grass-plants w-full h-[100px] bg-bottom-left bg-no-repeat pointer-events-none"></div>
     </div>
-    <div class="tree hidden lg:block absolute right-0 bottom-0 w-[45vw] h-screen 4xl:h-[65vh] bg-tree-windy bg-bottom bg-no-repeat pointer-events-none">
-      <div class="grass-tree absolute right-0 bottom-0 bg-grass-tree w-full h-[130px] bg-bottom bg-no-repeat"></div>
-      <div class="grass-tree absolute right-0 bottom-0 bg-grass-tree w-full h-[105px] bg-bottom bg-no-repeat"></div>
+    <div class="tree hidden lg:block absolute right-0 bottom-0 w-[45vw] h-screen 4xl:h-[65vh]">
+      <div class="tree-windy absolute right-0 bottom-0 w-full h-full">
+        <Tree />
+      </div>
+      <div class="grass-tree absolute right-0 bottom-0 bg-grass-tree w-full h-[130px] bg-bottom bg-no-repeat pointer-events-none"></div>
+      <div class="grass-tree absolute right-0 bottom-0 bg-grass-tree w-full h-[105px] bg-bottom bg-no-repeat pointer-events-none"></div>
     </div>
     <Grass />
     <Flies />
@@ -26,6 +29,7 @@
   import Grass from "@/components/Grass.vue";
   import Flies from "@/components/Flies.vue";
   import Hummingbird from "@/components/Hummingbird.vue";
+  import Tree from "@/components/Tree.vue";
   import { gsap } from "gsap";
 
   const showHummingbird = ref(false);
