@@ -105,10 +105,6 @@
   a {
     @apply anim-underline inline-block no-underline font-normal;
   }
-
-  svg {
-    @apply max-w-full h-auto;
-  }
 }
 
 /* Firefox gets a weird scroll behaviour when setting position fixed and overflow hidden in html tag (bug?) */
