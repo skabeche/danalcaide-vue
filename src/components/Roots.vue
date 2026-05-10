@@ -1,27 +1,75 @@
 <template>
-  <div class="roots relative w-[50vw]">
+  <div class="roots relative h-full">
     <div class="grass absolute top-[-20px] w-full h-[120px] bg-bottom bg-no-repeat rotate-180">
       <div class="grass-roots absolute right-0 bottom-0 bg-grass-tree w-full h-full bg-bottom bg-no-repeat"></div>
       <div class="grass-roots absolute right-0 bottom-0 bg-grass-tree w-full h-[105px] bg-bottom bg-no-repeat"></div>
     </div>
-    <div class="root root1 absolute top-0 left-0 w-full h-full">
-      <img width="100%" height="100%" src="/images/root1.svg" alt="root" loading="lazy">
-    </div>
-    <div class="root root2 absolute top-0 left-[22%] w-full h-full opacity-70 filter-[blur(1.4px)]">
-      <img width="100%" height="100%" src="/images/root2.svg" alt="root" loading="lazy">
-    </div>
-    <div class="root root3 absolute top-0 left-[36%] w-1/2 h-full opacity-60 filter-[blur(2px)]">
-      <img width="100%" height="100%" src="/images/root2.svg" alt="root" loading="lazy">
+    <div @mousemove="applyMouseParallaxRoots" @mouseout="resetMouseParallaxRoots" class="roots-container absolute w-full h-full">
+      <div class="root root1 absolute top-0 left-0 w-full h-full origin-top">
+        <img src="/images/root1.svg" alt="root" loading="lazy">
+      </div>
+      <div class="root root2 absolute top-0 left-[22%] w-full h-full opacity-70 filter-[blur(1.4px)] origin-top">
+        <img src="/images/root2.svg" alt="root" loading="lazy">
+      </div>
+      <div class="root root3 absolute top-0 left-[36%] w-1/2 h-full opacity-60 filter-[blur(2px)] origin-top">
+        <img src="/images/root2.svg" alt="root" loading="lazy">
+      </div>
     </div>
   </div>
 </template>
 
+<script setup>
+  import { gsap } from "gsap";
+
+  const applyMouseParallaxRoots = (e) => {
+    const movement = 14;
+    const target = e.currentTarget;
+    const rect = target.getBoundingClientRect();
+    const relX = e.clientX - rect.left;
+    const relY = e.clientY - rect.top;
+
+    const x = Math.round(((relX - rect.width / 2) / rect.width) * movement);
+    const y = Math.round(((relY - rect.height / 2) / rect.height) * movement);
+
+    gsap.to(target.querySelector('.root1'), {
+      duration: 0.6,
+      // x: x,
+      y: y,
+    });
+    gsap.to(target.querySelector('.root2'), {
+      duration: 1.2,
+      x: x,
+      y: y,
+    });
+    gsap.to(target.querySelector('.root3'), {
+      duration: 2,
+      x: x,
+      y: y,
+      ease: "circ.out"
+    });
+  }
+
+  const resetMouseParallaxRoots = (e) => {
+    const target = e.currentTarget;
+
+    gsap.to(target.querySelectorAll('.root'), {
+      duration: 2,
+      x: 0,
+      y: 0,
+    })
+  }
+</script>
+
 <style scoped>
-  .root1 {
+  .root1 img {
     animation: anim-root1 5000ms infinite ease-in-out;
   }
 
-  .root3 {
+  .root2 img {
+    animation: anim-root2 3500ms infinite ease-in-out;
+  }
+
+  .root3 img {
     animation: anim-root1 4400ms infinite ease-in-out;
   }
 
@@ -39,10 +87,6 @@
     }
   }
 
-  .root2 {
-    animation: anim-root2 3500ms infinite ease-in-out;
-  }
-
   @keyframes anim-root2 {
     0% {
       transform: translateY(-5px) scaleY(1.02);
@@ -58,11 +102,10 @@
   }
 
   .grass-roots {
-    animation: anim-grassx 7s infinite ease-in-out;
-    transform-style: preserve-3d;
+    animation: anim-grass-roots 7s infinite ease-in-out;
   }
 
-  @keyframes anim-grassx {
+  @keyframes anim-grass-roots {
 
     0% {
       transform: skewX(0);
