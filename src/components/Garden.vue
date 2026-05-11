@@ -1,27 +1,41 @@
 <template>
-  <div class="garden relative -bottom-0.5">
-    <div ref="refColibri" v-show="showHummingbird" class="cursor-colibri fixed z-30 top-0 left-0 scale-50 origin-top-left pointer-events-none">
-      <Hummingbird />
-    </div>
-    <div @mousemove="gardenMove($event)" @mouseenter="gardenEnter($event)" @mouseleave="gardenOut($event)" @wheel="gardenOut($event)" @touchstart="gardenEnter($event)" @touchmove="gardenMove($event)" id="plants" class="plants cursor-none absolute z-30 -left-[140px] lg:-left-[220px] bottom-0 w-[550px] sm:w-[calc(100%+550px)] h-[240px] bg-plants bg-size-[auto_200px] bg-position-[100px_bottom] bg-no-repeat">
-      <div class="grass-plants absolute bottom-0 bg-grass-plants w-full h-[120px] bg-position-[-10px_bottom] bg-no-repeat pointer-events-none"></div>
-      <div class="grass-plants absolute bottom-0 bg-grass-plants w-full h-[100px] bg-bottom-left bg-no-repeat pointer-events-none"></div>
-    </div>
-    <div class="tree hidden lg:block absolute right-0 bottom-0 w-[45vw] h-screen 4xl:h-[65vh]">
-      <div class="tree-windy absolute right-0 bottom-0 w-full h-full">
-        <Tree />
+  <div class="garden">
+    <div class="garden-container relative w-full -bottom-0.5">
+      <div ref="refColibri" v-show="showHummingbird" class="cursor-colibri absolute *:absolute z-30 -top-3 left-0 scale-50 origin-top-left pointer-events-none">
+        <Hummingbird />
       </div>
-      <div class="grass-tree absolute right-0 bottom-0 bg-grass-tree w-full h-[130px] bg-bottom bg-no-repeat pointer-events-none"></div>
-      <div class="grass-tree absolute right-0 bottom-0 bg-grass-tree w-full h-[105px] bg-bottom bg-no-repeat pointer-events-none"></div>
+
+      <div id="plants" class="plants-container cursor-none absolute left-0 bottom-0 w-full h-full" @mousemove="gardenMove($event)" @mouseenter="gardenEnter($event)" @mouseleave="gardenOut($event)" @wheel="gardenOut($event)" @touchstart="gardenEnter($event)" @touchmove="gardenMove($event)">
+        <div class="plants absolute z-10 -left-[40px] lg:-left-[125px] bottom-0 w-[420px]">
+          <Plants />
+        </div>
+
+        <div class="grass-plants absolute left-0 bottom-0 w-full h-[120px] bg-grass-plants bg-position-[-50px_top] lg:bg-position-[-230px_top] bg-no-repeat pointer-events-none"></div>
+        <div class="grass-plants absolute left-0 bottom-0 w-full h-[110px] bg-grass-plants bg-position-[5px_top] lg:bg-position-[-140px_top] bg-no-repeat pointer-events-none"></div>
+        <div class="grass-plants absolute left-0 bottom-0 w-full h-[110px] bg-grass-plants bg-position-[-90px_top] lg:bg-position-[-200px_top] bg-no-repeat pointer-events-none"></div>
+
+        <div class="grass-container absolute left-0 bottom-0 w-full pointer-events-none">
+          <Grass />
+        </div>
+
+        <div class="flies-container absolute left-0 bottom-0 w-full h-[330px] lg:h-[260px] mask-[linear-gradient(to_bottom,transparent,black_30%)]">
+          <Flies />
+        </div>
+
+        <div class="tree-container hidden lg:block absolute z-50 right-0 bottom-0 w-[45vw] h-screen 4xl:h-[65vh]">
+          <div class="absolute right-0 bottom-0 w-full h-full">
+            <Tree />
+          </div>
+          <div class="grass-tree absolute right-0 bottom-0 bg-grass-tree w-full h-[130px] bg-bottom bg-no-repeat pointer-events-none"></div>
+          <div class="grass-tree absolute right-0 bottom-0 bg-grass-tree w-full h-[105px] bg-bottom bg-no-repeat pointer-events-none"></div>
+        </div>
+      </div>
     </div>
-    <Grass />
-    <Flies />
-  </div>
 
-  <div class="garden-content bg-black text-white">
-    <slot />
+    <div class="garden-content bg-black text-white">
+      <slot />
+    </div>
   </div>
-
 </template>
 
 <script setup>
@@ -30,6 +44,7 @@
   import Flies from "@/components/Flies.vue";
   import Hummingbird from "@/components/Hummingbird.vue";
   import Tree from "@/components/Tree.vue";
+  import Plants from "@/components/Plants.vue";
   import { gsap } from "gsap";
 
   const showHummingbird = ref(false);
@@ -43,17 +58,17 @@
     // Hummingbird hides when the user touches out of the interacting element.
     document.addEventListener('touchstart', (e) => {
       hoveredElement = document.elementFromPoint(e.touches[0].clientX, e.touches[0].clientY);
-      hoveredElement.id !== 'plants' ? gardenOut(e) : gardenEnter(e);
+      hoveredElement.closest('.garden-container') === null ? gardenOut(e) : gardenEnter(e);
     },
       { passive: true }
     );
 
-    tlBounce.to(colibri.value, {
-      yPercent: 10,
+    tlBounce.to(colibri.value.querySelector('.colibri'), {
+      yPercent: -20,
       duration: 1,
       repeat: -1,
       yoyo: true,
-      ease: 'sine.inOut'
+      ease: 'sine.inOut',
     });
   })
 
@@ -63,14 +78,14 @@
         gardenEnter(e);
       }
     }
-    // Get mouse or touch coordinates.
-    if (e.type === 'mousemove') {
-      currentCoordinatesAxis.x = e.clientX;
-      currentCoordinatesAxis.y = e.clientY;
-    } else if (e.type === 'touchmove') {
-      currentCoordinatesAxis.x = e.touches[0].clientX;
-      currentCoordinatesAxis.y = e.touches[0].clientY;
-    }
+
+    // Get the tree container element (parent .relative)
+    const container = e.currentTarget.closest('.relative') || e.currentTarget.parentElement;
+
+    // Get click position relative to the tree container
+    const rect = container.getBoundingClientRect();
+    currentCoordinatesAxis.x = (e.clientX ? e.clientX : e.touches[0].clientX) - rect.left;
+    currentCoordinatesAxis.y = (e.clientY ? e.clientY : e.touches[0].clientY) - rect.top;
 
     // Get direction.
     const directionAxisX = currentCoordinatesAxis.x > lastCoordinatesAxis.x ? 'right' : currentCoordinatesAxis.x < lastCoordinatesAxis.x ? 'left' : 'none';
@@ -104,24 +119,24 @@
       opacity: 1,
       filter: "blur(0px)",
       duration: .3,
-      x: e.clientX ? e.clientX : e.touches[0].clientX,
-      y: e.clientY ? e.clientY : e.touches[0].clientY,
       ease: "power3",
-      onStart: () => showHummingbird.value = true
+      onStart: () => {
+        tlBounce.play();
+        showHummingbird.value = true;
+      }
     });
-
-    tlBounce.play();
   }
 
   const gardenOut = (e) => {
-    tlBounce.pause();
-
     gsap.to(colibri.value, {
       opacity: 0,
       filter: "blur(8px)",
       duration: .3,
       ease: "power3",
-      onComplete: () => showHummingbird.value = false
+      onComplete: () => {
+        tlBounce.pause();
+        showHummingbird.value = false;
+      }
     });
   }
 </script>
@@ -131,7 +146,6 @@
   .grass-tree,
   .grass-plants {
     animation: anim-grassx 7s infinite ease-in-out;
-    transform-style: preserve-3d;
   }
 
   @keyframes anim-grassx {

@@ -4,7 +4,7 @@
       <div class="grass-roots absolute right-0 bottom-0 bg-grass-tree w-full h-full bg-bottom bg-no-repeat"></div>
       <div class="grass-roots absolute right-0 bottom-0 bg-grass-tree w-full h-[105px] bg-bottom bg-no-repeat"></div>
     </div>
-    <div @mousemove="applyMouseParallaxRoots" @mouseout="resetMouseParallaxRoots" class="roots-container absolute w-full h-full">
+    <div @mousemove="applyMouseParallaxRoots" @mouseleave="resetMouseParallaxRoots" class="roots-container absolute w-full h-full">
       <div class="root root1 absolute top-0 left-0 w-full h-full origin-top">
         <img src="/images/root1.svg" alt="root" loading="lazy">
       </div>
@@ -32,20 +32,23 @@
     const y = Math.round(((relY - rect.height / 2) / rect.height) * movement);
 
     gsap.to(target.querySelector('.root1'), {
-      duration: 0.6,
       // x: x,
       y: y,
+      duration: 0.6,
+      overwrite: true,
     });
     gsap.to(target.querySelector('.root2'), {
-      duration: 1.2,
       x: x,
       y: y,
+      duration: 1.2,
+      overwrite: true,
     });
     gsap.to(target.querySelector('.root3'), {
-      duration: 2,
       x: x,
       y: y,
-      ease: "circ.out"
+      duration: 2,
+      ease: "circ.out",
+      overwrite: true,
     });
   }
 
@@ -53,9 +56,10 @@
     const target = e.currentTarget;
 
     gsap.to(target.querySelectorAll('.root'), {
-      duration: 2,
       x: 0,
       y: 0,
+      duration: 1,
+      overwrite: true,
     })
   }
 </script>
