@@ -19,9 +19,13 @@
 </template>
 
 <script setup>
+  import { isFirefox } from "@/utils/browserDetect";
   import { gsap } from "gsap";
 
   const applyMouseParallaxRoots = (e) => {
+    // Skip parallax on Firefox due to clunky animation
+    if (isFirefox()) return;
+
     const movement = 14;
     const target = e.currentTarget;
     const rect = target.getBoundingClientRect();
@@ -53,9 +57,10 @@
   }
 
   const resetMouseParallaxRoots = (e) => {
-    const target = e.currentTarget;
+    // Skip parallax on Firefox due to clunky animation
+    if (isFirefox()) return;
 
-    gsap.to(target.querySelectorAll('.root'), {
+    gsap.to(e.currentTarget.querySelectorAll('.root'), {
       x: 0,
       y: 0,
       duration: 1,
