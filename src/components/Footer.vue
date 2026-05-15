@@ -1,15 +1,15 @@
 <template>
-  <footer class="relative h-dvh prose-lg leading-normal bg-gray-50">
+  <footer ref="footerRef" class="relative h-dvh prose-lg leading-normal bg-gray-50">
 
-    <div ref="refRoots" class="hidden lg:block absolute top-[75px] right-0 w-[50%] h-full">
+    <div ref="rootsRef" class="hidden lg:block absolute z-20 top-[75px] right-0 w-1/2 h-full">
       <Roots />
     </div>
 
-    <div class="absolute top-0 w-full rotate-180">
+    <div class="absolute z-10 top-0 w-full rotate-180">
       <Grass />
     </div>
 
-    <div class="container">
+    <div ref="footerContentRef" class="footer-content container">
       <div class="relative lg:w-1/2 py-20 lg:py-40">
         <p>{{ $t('footer.social') }} <a href="mailto:info@danalcaide.com" aria-label="Say hi via email">info@danalcaide.com</a> · <a href="https://github.com/skabeche" aria-label="Check my Github profile">Github</a> · <a href="https://www.linkedin.com/in/danalc" aria-label="Check my Linkedin profile">Linkedin</a></p>
         <p>{{ $t('footer.text') }} <a :href="$t('footer.linkText')" target="_blank" aria-label="Read more about hummingbirds on Wikipedia">Wikipedia</a>.</p>
@@ -58,9 +58,24 @@
   gsap.registerPlugin(ScrollTrigger);
 
   const currentYear = new Date().getFullYear();
-  const roots = useTemplateRef('refRoots');
+  const roots = useTemplateRef('rootsRef');
+  const footer = useTemplateRef('footerRef');
+  const footerContent = useTemplateRef('footerContentRef');
 
   onMounted(() => {
+    gsap.fromTo(footerContent.value, {
+      yPercent: -100,
+    }, {
+      yPercent: 10,
+      duration: 0.6,
+      ease: "power3.out",
+      scrollTrigger: {
+        trigger: footer.value,
+        start: "top 130%",
+        scrub: true,
+      },
+    });
+
     gsap.from(roots.value, {
       y: -50,
       scaleY: 1.1,
