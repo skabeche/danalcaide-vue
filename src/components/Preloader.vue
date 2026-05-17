@@ -1,10 +1,12 @@
 <template>
-  <div class="overlay relative z-100 text-white">
-    <div ref="overlayContentRef" class="overlay-content container absolute z-20 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-dvh mt-15 lg:mt-13 4xl:mt-10 flex flex-col justify-end">
-      <slot />
-      <span ref="loaderRef" class="loader -mt-1 text-sm" role="status">
-        {{ $t('preloader.loading') }}...
-      </span>
+  <div class="overlay relative z-100 h-dvh text-white pointer-events-none">
+    <div ref="overlayContentRef" class="overlay-content absolute z-20 top-0 left-0 w-full h-full mt-15 lg:mt-13 4xl:mt-10 flex flex-col justify-center pointer-events-none">
+      <div class="container pointer-events-auto">
+        <slot />
+        <div ref="loaderRef" class="loader -mt-1 text-sm" role="status">
+          {{ $t('preloader.loading') }}...
+        </div>
+      </div>
     </div>
     <svg ref="overlaySvgRef" class="overlay-svg absolute z-10 top-0 left-0 w-full h-[105dvh]" viewBox="0 0 200 200" preserveAspectRatio="none" aria-hidden="true" role="img">
       <path ref="overlaySvgPathRef" class="overlay-svg-path" vector-effect="non-scaling-stroke" :d="paths.filled" />
@@ -150,7 +152,7 @@
           attr: { d: paths.curves }
         })
         .to(overlayContentRef.value, {
-          yPercent: -93,
+          yPercent: -48,
           duration: 0.6,
           ease: "power3.in",
         }, '<')
