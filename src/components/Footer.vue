@@ -66,9 +66,8 @@
     gsap.fromTo(footerContent.value, {
       yPercent: -100,
     }, {
-      yPercent: 10,
-      duration: 0.6,
-      ease: "power3.out",
+      yPercent: 80,
+      ease: "none",
       scrollTrigger: {
         trigger: footer.value,
         start: "top 130%",
