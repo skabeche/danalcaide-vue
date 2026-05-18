@@ -19,9 +19,10 @@
   import { useI18n } from "vue-i18n";
   import { gsap } from "gsap";
   import { ScrollTrigger } from "gsap/ScrollTrigger";
+  import { SplitText } from "gsap/SplitText";
   import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin";
 
-  gsap.registerPlugin(ScrollTrigger, ScrambleTextPlugin);
+  gsap.registerPlugin(ScrollTrigger, SplitText, ScrambleTextPlugin);
 
   const isLoaded = ref(false);
   const overlayContentRef = useTemplateRef("overlayContentRef");
@@ -42,6 +43,7 @@
     const body = document.body;
     const logo = overlayContentRef.value.querySelector('.logo');
     const logoSvgPaths = overlayContentRef.value.querySelectorAll('.logo svg path');
+    const loaderSplit = SplitText.create(loaderRef.value, { type: 'chars' });
 
     logoSvgPaths.forEach(path => {
       const length = path.getTotalLength()
@@ -64,11 +66,11 @@
     })
 
     tl
-      .from(loaderRef.value, {
+      .from(loaderSplit.chars, {
         autoAlpha: 0,
+        stagger: 0.04,
         duration: 0.3,
-        filter: "blur(3px)",
-      }, '<')
+      })
       .to(logoSvgPaths, {
         strokeDashoffset: 0,
         duration: 1.1,
@@ -76,7 +78,7 @@
           each: 0.06,
           from: "random"
         },
-      })
+      }, '<')
       .to(logoSvgPaths, {
         strokeDashoffset: (i, el) => -el.getTotalLength(),
         duration: 1,
@@ -84,6 +86,9 @@
           each: 0.05,
           from: "random"
         },
+        onComplete: () => {
+          gsap.set(logoSvgPaths, { stroke: 'transparent' })
+        }
       })
       .to(logoSvgPaths, {
         fill: '#fff',
@@ -195,7 +200,6 @@
 </script>
 
 <style scoped>
-
   .loader {
     font-family: sans-serif;
   }
