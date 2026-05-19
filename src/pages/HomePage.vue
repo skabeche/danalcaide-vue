@@ -11,7 +11,7 @@
           <p>{{ $t('yo.text1') }}</p>
           <p>{{ $t('yo.text2') }}</p>
           <p>{{ $t('yo.text3') }}</p>
-          <i18n-t keypath="yo.text4" tag="p">
+          <i18n-t keypath="yo.text4" tag="p" scope="global">
             <a href="https://www.awwwards.com/sites/skizophonic" target="_blank" :aria-label="$t('aria.awwwardsLink')">Awwwards</a>
             <a href="https://www.skizophonic.com" target="_blank" :aria-label="$t('aria.skizophonicLink')">Skizophonic</a>
           </i18n-t>
