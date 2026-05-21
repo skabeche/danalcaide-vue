@@ -9,10 +9,8 @@ const projects = [
   { name: 'bullitthotel.com', web: 'www.bullitthotel.com' },
   { name: 'beannchor.com', web: 'www.beannchor.com' },
   { name: 'canyoneurope.com', web: 'www.canyoneurope.com' },
-  { name: 'perspectiveeconomics.com', web: 'www.perspectiveeconomics.com' },
   { name: 'theseneschal.com', web: 'www.theseneschal.com' },
   { name: 'bassettsonline.com', web: 'www.bassettsonline.com' },
-  // { name: 'thenationalbelfast.com', web: 'www.thenationalbelfast.com' },
   { name: 'turkington-construction.com', web: 'www.turkington-construction.com' },
   { name: 'perecervantes.es', web: 'www.perecervantes.es' },
   { name: 'holisticpetni.com', web: 'www.holisticpetni.com' },
@@ -21,6 +19,8 @@ const projects = [
   { name: 'reservarefugios.com', web: 'www.reservarefugios.com' },
   { name: 'yuenergy.co.uk', web: 'www.yuenergy.co.uk' },
   { name: 'portal.yuenergy.co.uk', web: 'portal.yuenergy.co.uk' },
+  // { name: 'thenationalbelfast.com', web: 'www.thenationalbelfast.com' },
+  // { name: 'perspectiveeconomics.com', web: 'www.perspectiveeconomics.com' },
 ];
 
 export default projects;
