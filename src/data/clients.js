@@ -5,6 +5,7 @@ const clients = [
   'BMJ',
   'PNAS',
   'The Geological Society',
+  'Rapid Agency',
   'Pale Blue Dot',
   'Boojum',
   'Beannchor',

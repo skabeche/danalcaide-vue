@@ -5,6 +5,7 @@ const projects = [
   { name: 'aappublications.org', web: 'www.aappublications.org' },
   { name: 'cmaj.ca', web: 'www.cmaj.ca' },
   { name: 'lyellcollection.org', web: 'www.lyellcollection.org' },
+  { name: 'the-meridian.co.uk', web: 'www.the-meridian.co.uk' },
   { name: 'boojummex.com', web: 'www.boojummex.com' },
   { name: 'bullitthotel.com', web: 'www.bullitthotel.com' },
   { name: 'beannchor.com', web: 'www.beannchor.com' },
