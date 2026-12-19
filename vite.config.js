@@ -11,17 +11,22 @@ export default defineConfig({
   ],
   resolve: {
     alias: {
-      "@": path.resolve(__dirname, "./src/"),
-      "@public": path.resolve(__dirname, "./public/"),
+      "@": path.resolve(import.meta.dirname, "./src/"),
+      "@public": path.resolve(import.meta.dirname, "./public/"),
     },
   },
   build: {
-    rollupOptions: {
+    rolldownOptions: {
       output: {
-        manualChunks(id) {
-          if (id.includes('node_modules')) {
-            return id.toString().split('node_modules/')[1].split('/')[0].toString();
-          }
+        codeSplitting: {
+          groups: [
+            {
+              debugName: 'dependencies',
+              name(id) {
+                return id.match(/node_modules\/([^/]+)/)?.[1] ?? null
+              }
+            }
+          ]
         }
       }
     }
