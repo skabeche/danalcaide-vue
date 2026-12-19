@@ -114,9 +114,10 @@
     if (!container) return { x: 0, y: 0 };
 
     // Get position relative to the container
+    const point = e.touches?.[0] ?? e;
     const rect = container.getBoundingClientRect();
-    const x = (e.clientX ? e.clientX : e.touches[0].clientX) - rect.left;
-    const y = (e.clientY ? e.clientY : e.touches[0].clientY) - rect.top;
+    const x = point.clientX - rect.left;
+    const y = point.clientY - rect.top;
 
     return { x, y };
   }

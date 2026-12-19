@@ -83,9 +83,10 @@
     const container = e.currentTarget.closest('.relative') || e.currentTarget.parentElement;
 
     // Get click position relative to the tree container
+    const point = e.touches?.[0] ?? e;
     const rect = container.getBoundingClientRect();
-    currentCoordinatesAxis.x = (e.clientX ? e.clientX : e.touches[0].clientX) - rect.left;
-    currentCoordinatesAxis.y = (e.clientY ? e.clientY : e.touches[0].clientY) - rect.top;
+    currentCoordinatesAxis.x = point.clientX - rect.left;
+    currentCoordinatesAxis.y = point.clientY - rect.top;
 
     // Get direction.
     const directionAxisX = currentCoordinatesAxis.x > lastCoordinatesAxis.x ? 'right' : currentCoordinatesAxis.x < lastCoordinatesAxis.x ? 'left' : 'none';

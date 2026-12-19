@@ -31,7 +31,7 @@
       attract: {
         enable: true,
         distance: 200,
-        rotate: { x: 600, y: 1200 }
+        rotate: { x: 3000, y: 3000 }
       }
     },
     interactivity: {
@@ -41,7 +41,7 @@
         onClick: { enable: true, mode: "push" }
       },
       modes: {
-        repulse: { distance: 60, duration: 0.4 },
+        repulse: { distance: 60, duration: 0.4, easing: "linear" },
         push: { quantity: 4 }
       }
     }
