@@ -4,7 +4,7 @@ const projects = [
   { name: 'pnas.org', web: 'www.pnas.org' },
   { name: 'aappublications.org', web: 'www.aappublications.org' },
   { name: 'cmaj.ca', web: 'www.cmaj.ca' },
-  { name: 'lyellcollection.org', web: 'www.lyellcollection.org' },
+  { name: 'dunadry.com', web: 'www.dunadry.com' },
   { name: 'the-meridian.co.uk', web: 'www.the-meridian.co.uk' },
   { name: 'boojummex.com', web: 'www.boojummex.com' },
   { name: 'bullitthotel.com', web: 'www.bullitthotel.com' },
@@ -20,6 +20,7 @@ const projects = [
   { name: 'reservarefugios.com', web: 'www.reservarefugios.com' },
   { name: 'yuenergy.co.uk', web: 'www.yuenergy.co.uk' },
   { name: 'portal.yuenergy.co.uk', web: 'portal.yuenergy.co.uk' },
+  // { name: 'lyellcollection.org', web: 'www.lyellcollection.org' },
   // { name: 'thenationalbelfast.com', web: 'www.thenationalbelfast.com' },
   // { name: 'perspectiveeconomics.com', web: 'www.perspectiveeconomics.com' },
 ];
