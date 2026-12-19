@@ -80,7 +80,8 @@
 </template>
 
 <script setup>
-  import { onMounted, useTemplateRef } from "vue";
+  import { useGsap } from '@/composables/useGsap'
+  import { useTemplateRef } from "vue";
 
   import { useSkills } from "@/data/skills";
 
@@ -95,7 +96,7 @@
   const svgRowsRef = useTemplateRef('svgRowsRef')
   const skillsContentRef = useTemplateRef('skillsContentRef')
 
-  onMounted(async () => {
+  useGsap(() => {
     gsap.set(skillsContentRef.value, { autoAlpha: 0 });
 
     const paths = svgRowsRef.value.querySelectorAll('path')

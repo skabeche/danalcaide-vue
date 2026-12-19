@@ -39,7 +39,7 @@
 </template>
 
 <script setup>
-  import { onMounted, ref, useTemplateRef } from "vue";
+  import { onBeforeUnmount, onMounted, ref, useTemplateRef } from "vue";
   import Grass from "@/components/Grass.vue";
   import Flies from "@/components/Flies.vue";
   import Hummingbird from "@/components/Hummingbird.vue";
@@ -52,16 +52,20 @@
   const lastCoordinatesAxis = { x: null, y: null };
   const currentCoordinatesAxis = { x: null, y: null };
   const tlBounce = gsap.timeline({ paused: true });
-  let hoveredElement;
+
+  function handleTouchStart(e) {
+    if (e.target instanceof Element && e.target.closest('.garden-container')) gardenEnter(e);
+    else gardenOut(e);
+  }
+
+  onBeforeUnmount(() => {
+    document.removeEventListener('touchstart', handleTouchStart);
+    tlBounce.kill();
+    gsap.killTweensOf(colibri.value);
+  })
 
   onMounted(() => {
-    // Hummingbird hides when the user touches out of the interacting element.
-    document.addEventListener('touchstart', (e) => {
-      hoveredElement = document.elementFromPoint(e.touches[0].clientX, e.touches[0].clientY);
-      hoveredElement.closest('.garden-container') === null ? gardenOut(e) : gardenEnter(e);
-    },
-      { passive: true }
-    );
+    document.addEventListener('touchstart', handleTouchStart, { passive: true });
 
     tlBounce.to(colibri.value.querySelector('.colibri'), {
       yPercent: -20,

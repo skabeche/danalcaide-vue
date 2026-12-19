@@ -47,7 +47,8 @@
 </template>
 
 <script setup>
-  import { onMounted, useTemplateRef } from "vue";
+  import { useGsap } from '@/composables/useGsap'
+  import { useTemplateRef } from "vue";
   import { Music, Coffee, Popcorn } from 'lucide-vue-next';
   import Roots from "@/components/Roots.vue";
   import Grass from "@/components/Grass.vue";
@@ -62,7 +63,7 @@
   const footer = useTemplateRef('footerRef');
   const footerContent = useTemplateRef('footerContentRef');
 
-  onMounted(() => {
+  useGsap(() => {
     gsap.fromTo(footerContent.value, {
       yPercent: -100,
     }, {

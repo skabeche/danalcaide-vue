@@ -15,7 +15,8 @@
 </template>
 
 <script setup>
-  import { ref, onMounted, useTemplateRef } from "vue";
+  import { useGsap } from '@/composables/useGsap'
+  import { ref, useTemplateRef, watch } from "vue";
   import { useI18n } from "vue-i18n";
   import { gsap } from "gsap";
   import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -29,7 +30,7 @@
   const overlaySvgRef = useTemplateRef("overlaySvgRef");
   const overlaySvgPathRef = useTemplateRef("overlaySvgPathRef");
   const loaderRef = useTemplateRef("loaderRef");
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const paths = {
     filled: "M0 0H200V200C130 200 75 200 0 200V0",
     curves: "M0 0H200V60C90 20 75 200 0 100V0",
@@ -38,12 +39,19 @@
 
   ScrollTrigger.clearScrollMemory("manual");
 
-  onMounted(() => {
+  let loaderSplit, loaderTween;
+  watch(locale, () => {
+    if (!loaderSplit?.isSplit) return;
+    loaderTween.kill();
+    loaderSplit.revert();
+  }, { once: true });
+
+  useGsap((_, contextSafe) => {
     const html = document.documentElement;
     const body = document.body;
     const logo = overlayContentRef.value.querySelector('.logo');
     const logoSvgPaths = overlayContentRef.value.querySelectorAll('.logo svg path');
-    const loaderSplit = SplitText.create(loaderRef.value, { type: 'chars' });
+    loaderSplit = SplitText.create(loaderRef.value, { type: 'chars' });
 
     logoSvgPaths.forEach(path => {
       const length = path.getTotalLength()
@@ -65,12 +73,14 @@
       }
     })
 
+    loaderTween = gsap.from(loaderSplit.chars, {
+      autoAlpha: 0,
+      stagger: 0.04,
+      duration: 0.3,
+    })
+
     tl
-      .from(loaderSplit.chars, {
-        autoAlpha: 0,
-        stagger: 0.04,
-        duration: 0.3,
-      })
+      .add(loaderTween)
       .to(logoSvgPaths, {
         strokeDashoffset: 0,
         duration: 1.1,
@@ -103,11 +113,11 @@
       if (document.readyState === "complete") {
         startLoaderAnimation();
       } else {
-        window.addEventListener("load", startLoaderAnimation);
+        window.addEventListener("load", startLoaderAnimation, { once: true });
       }
     }
 
-    function startLoaderAnimation() {
+    const startLoaderAnimation = contextSafe(() => {
       isLoaded.value = true;
       document.documentElement.dataset.pageLoaded = isLoaded.value;
 
@@ -195,6 +205,12 @@
           pointerEvents: 'none'
         })
         .play();
+    })
+
+    return () => {
+      window.removeEventListener("load", startLoaderAnimation);
+      html.classList.remove("scroll-lock");
+      body.classList.remove("scroll-lock");
     }
   })
 </script>

@@ -34,15 +34,16 @@
   // GSAP/Lenis integration.
   // @see https://github.com/darkroomengineering/lenis/blob/main/packages/vue/README.md
   watchEffect((onInvalidate) => {
-    if (!lenisRef.value?.lenis) return
+    const lenis = lenisRef.value?.lenis
+    if (!lenis) return
 
     //  if using GSAP ScrollTrigger, update ScrollTrigger on scroll
-    lenisRef.value.lenis.on('scroll', ScrollTrigger.update)
+    lenis.on('scroll', ScrollTrigger.update)
 
     // add the Lenis requestAnimationFrame (raf) method to GSAP's ticker
     // this ensures Lenis's smooth scroll animation updates on each GSAP tick
     function update(time) {
-      lenisRef.value.lenis.raf(time * 1000)
+      lenis.raf(time * 1000)
     }
     gsap.ticker.add(update)
 
@@ -51,6 +52,7 @@
 
     // clean up GSAP's ticker from the previous execution of watchEffect, or when the effect is stopped
     onInvalidate(() => {
+      lenis.off('scroll', ScrollTrigger.update)
       gsap.ticker.remove(update)
     })
   })

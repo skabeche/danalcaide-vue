@@ -31,7 +31,8 @@
 </template>
 
 <script setup>
-  import { onMounted, useTemplateRef, watch, nextTick } from "vue";
+  import { useGsap } from '@/composables/useGsap'
+  import { shallowRef, useTemplateRef, watch } from "vue";
 
   import clients from "@/data/clients"
   import projects from "@/data/projects"
@@ -48,21 +49,28 @@
   const infoRef = useTemplateRef('infoRef')
   const headingRef = useTemplateRef('headingRef')
 
-  const animateSplitHeading = () => {
-    const splitHeading = SplitText.create(headingRef.value, { type: "words" })
+  const infoTimeline = shallowRef(null)
 
-    return gsap.from(splitHeading.words, {
+  // Vue replaces the keyed heading when the language changes.
+  watch([infoTimeline, headingRef], ([timeline, heading], _, onCleanup) => {
+    if (!timeline || !heading) return
+
+    const split = SplitText.create(heading, { type: 'words' })
+    const tween = gsap.from(split.words, {
       x: 60,
       opacity: 0,
       filter: "blur(6px)",
       stagger: 0.5,
       duration: 4,
     })
-  }
+    timeline.add(tween, 0)
+    onCleanup(() => {
+      tween.kill()
+      split.revert()
+    })
+  }, { flush: 'post' })
 
-  onMounted(async () => {
-    await document.fonts.ready
-
+  useGsap(() => {
     gsap.to(videoRef.value, {
       yPercent: 2,
       duration: 2,
@@ -80,7 +88,7 @@
       ease: 'sine.inOut'
     });
 
-    let tlInfo = gsap.timeline({
+    const tlInfo = gsap.timeline({
       defaults: {
         duration: 4,
       },
@@ -116,7 +124,6 @@
           ease: 'none',
         },
       )
-      .add(animateSplitHeading(), '<')
       .from(infoRef.value.querySelectorAll('ul'), {
         x: 60,
         opacity: 0,
@@ -127,12 +134,6 @@
     tlInfo.to(infoRef.value, {
       duration: window.matchMedia('(min-width: 768px)').matches ? 10 : 0,
     });
-
-    watch(locale, () => {
-      // Reassign the timeline to ensure the split text animation is reactive when the locale changes.
-      nextTick(() => {
-        tlInfo.add(animateSplitHeading(), 0);
-      })
-    })
-  })
+    infoTimeline.value = tlInfo
+  }, { waitForFonts: true })
 </script>

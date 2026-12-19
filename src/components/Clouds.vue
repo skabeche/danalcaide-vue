@@ -16,13 +16,13 @@
 </template>
 
 <script setup>
-  import { onMounted } from 'vue';
+  import { useGsap } from '@/composables/useGsap'
   import { gsap } from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
   gsap.registerPlugin(ScrollTrigger);
 
-  onMounted(() => {
+  useGsap(() => {
     // Create parallax effect
     gsap.to('.clouds', {
       yPercent: 20,

@@ -1,4 +1,4 @@
-import { onMounted, ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 
 /**
  * Composable to reactively track the page loading state
@@ -8,6 +8,9 @@ import { onMounted, ref } from 'vue'
  */
 export function usePageLoaded() {
   const isPageLoaded = ref(false)
+
+  let observer
+  onBeforeUnmount(() => observer?.disconnect())
 
   onMounted(() => {
     const html = document.documentElement
@@ -22,7 +25,7 @@ export function usePageLoaded() {
     checkPageLoaded()
 
     // Set up observer for future changes
-    const observer = new MutationObserver(checkPageLoaded)
+    observer = new MutationObserver(checkPageLoaded)
     observer.observe(html, {
       attributes: true,
       attributeFilter: ['data-page-loaded']

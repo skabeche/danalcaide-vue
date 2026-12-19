@@ -1,5 +1,5 @@
 <template>
-  <svg id="plants-svg" class="plants-svg w-full h-auto relative" viewBox="0 -10 422.22 215.52" aria-hidden="true" role="img">
+  <svg ref="container" id="plants-svg" class="plants-svg w-full h-auto relative" viewBox="0 -10 422.22 215.52" aria-hidden="true" role="img">
     <g @click="resetPickingPlant" @mousemove="applyPickingPlant" @mouseleave="resetPickingPlant">
       <path class="plant plant1" d="M124.24,83.19c.33.59.64,1.18.94,1.78-.19-.36-.37-.72-.57-1.08-6.65-11.93-19.29-23.3-33.43-23.67.08.02.16.03.24.05-5.21.23-15.46,4.04-14.12,10.47-3.3-.6-5.81.95-6.18,3.72,0,.07,0,.15,0,.22l.63,3.34c.19.53.43,1.07.72,1.6l-.37-.7c-.1-.19-.19-.38-.29-.56v.04s-.03-.09-.05-.13c-.84-1.79-1.13-3.59-.98-5.33l-.08-.44c.15-2.74,1.64-5.22,3.84-7.24,1.87-1.92,4.27-3.44,6.87-4.31,17.76-5.98,34.73,7.71,42.83,22.24ZM66.78,165.76l-.37-.7c44.15,11.33,77.59-42.75,58.76-80.09,19.6,37.37-13.97,92.19-58.4,80.79ZM91.45,60.29s-.02,0-.04,0c.01,0,.03,0,.04,0,.2.06.19.06,0,.01Z" />
     </g>
@@ -37,7 +37,13 @@
 </template>
 
 <script setup>
+  import { onBeforeUnmount, useTemplateRef } from 'vue';
   import { gsap } from "gsap";
+
+  const container = useTemplateRef('container');
+  onBeforeUnmount(() => {
+    gsap.killTweensOf(container.value.querySelectorAll('g'));
+  });
 
   const applyPickingPlant = (e) => {
     gsap.to(e.currentTarget, {

@@ -4,7 +4,7 @@
       <div class="grass-roots absolute right-0 bottom-0 bg-grass-tree w-full h-full bg-bottom bg-no-repeat"></div>
       <div class="grass-roots absolute right-0 bottom-0 bg-grass-tree w-full h-[105px] bg-bottom bg-no-repeat"></div>
     </div>
-    <div @mousemove="applyMouseParallaxRoots" @mouseleave="resetMouseParallaxRoots" class="roots-container absolute w-full h-full">
+    <div ref="container" @mousemove="applyMouseParallaxRoots" @mouseleave="resetMouseParallaxRoots" class="roots-container absolute w-full h-full">
       <div class="root root1 absolute top-0 left-0 w-full h-full origin-top">
         <img src="/images/root1.svg" alt="root" loading="lazy">
       </div>
@@ -19,8 +19,14 @@
 </template>
 
 <script setup>
+  import { onBeforeUnmount, useTemplateRef } from 'vue';
   import { isFirefox } from "@/utils/browserDetect";
   import { gsap } from "gsap";
+
+  const container = useTemplateRef('container');
+  onBeforeUnmount(() => {
+    gsap.killTweensOf(container.value.querySelectorAll('.root'));
+  });
 
   const applyMouseParallaxRoots = (e) => {
     // Skip parallax on Firefox due to clunky animation

@@ -10,7 +10,8 @@
 </template>
 
 <script setup>
-  import { onMounted, useTemplateRef } from "vue";
+  import { useGsap } from '@/composables/useGsap'
+  import { useTemplateRef } from "vue";
   import { gsap } from "gsap"
   import { ScrollTrigger } from "gsap/ScrollTrigger"
 
@@ -18,7 +19,7 @@
 
   const iconSwipeRef = useTemplateRef('iconSwipeRef')
 
-  onMounted(() => {
+  useGsap(() => {
     const isReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const isLargeDevice = window.matchMedia("(min-width: 640px)").matches;
 

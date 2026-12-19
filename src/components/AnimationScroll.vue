@@ -7,7 +7,8 @@
 </template>
 
 <script setup>
-  import { onMounted, useTemplateRef } from 'vue'
+  import { useGsap } from '@/composables/useGsap'
+  import { useTemplateRef } from 'vue'
   import { useAnimationScroll } from "@/composables/useAnimationScroll";
 
   const props = defineProps({
@@ -23,7 +24,7 @@
 
   const container = useTemplateRef('refContainer')
 
-  onMounted(() => {
+  useGsap(() => {
     useAnimationScroll(container.value, props.type, props.delay);
   });
 </script>

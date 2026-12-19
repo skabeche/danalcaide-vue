@@ -41,7 +41,9 @@
 </template>
 
 <script setup>
-  import { onMounted, useTemplateRef } from "vue";
+  import { useGsap } from '@/composables/useGsap'
+  import { useTemplateRef, watch } from "vue";
+  import { useI18n } from 'vue-i18n'
   import Garden from "@/components/Garden.vue";
   import Projects from '@/components/Projects.vue'
   import Skills from '@/components/Skills.vue'
@@ -57,10 +59,13 @@
   const title = useTemplateRef('titleRef')
   const about = useTemplateRef('aboutRef')
 
-  onMounted(async () => {
-    await document.fonts.ready
+  // The intro runs once. Release the split words before Vue replaces the title.
+  const { locale } = useI18n()
+  let mm
+  watch(locale, () => mm?.revert(), { once: true })
 
-    const mm = gsap.matchMedia();
+  useGsap(() => {
+    mm = gsap.matchMedia();
 
     // Only desktop.
     mm.add("(min-width: 768px)", () => {
@@ -85,5 +90,5 @@
         scrub: true
       }
     });
-  });
+  }, { waitForFonts: true })
 </script>
