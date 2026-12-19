@@ -5,7 +5,6 @@ import router from './router'
 import i18n from './i18n'
 import { createHead } from '@unhead/vue/client'
 import Particles from "@tsparticles/vue3"
-import { loadSlim } from "@tsparticles/slim"
 import LenisVue from 'lenis/vue'
 
 const head = createHead();
@@ -24,7 +23,8 @@ createApp(App)
   .use(LenisVue)
   .use(Particles, {
     init: async engine => {
-      await loadSlim(engine);
+      const { loadSlim } = await import('@tsparticles/slim')
+      await loadSlim(engine)
     },
   })
   .mount('#app')

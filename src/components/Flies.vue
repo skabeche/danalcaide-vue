@@ -1,133 +1,49 @@
 <template>
-  <div class="flies">
-    <vue-particles id="tsparticles" @particles-loaded="particlesLoaded" :options="options" />
-  </div>
+  <vue-particles id="tsparticles" class="flies h-full" :options="options" />
 </template>
 
 <script setup>
   const options = {
-    fullScreen: {
-      enable: false,
-      zIndex: 2
-    },
+    fullScreen: false,
+    detectRetina: false, // Keep Firefox animation smooth on high-DPI screens.
+    resize: { enable: true },
     particles: {
       number: {
         value: 300,
-        density: {
-          enable: true,
-          width: 1920,
-          height: 1080
-        },
-        limit: {
-          mode: "delete",
-          value: 0
-        },
+        density: { enable: true, width: 1920, height: 1080 }
       },
-      color: {
-        value: "#000000"
-      },
-      shape: {
-        type: "circle",
-        stroke: {
-          width: 0,
-          color: "#000000"
-        },
-        polygon: {
-          nbSides: 5
-        },
-      },
+      paint: { color: { value: "#000000" } },
+      shape: { type: "circle" },
       opacity: {
-        value: {
-          min: 0.1,
-          max: 1
-        },
-        random: true,
-        animation: {
-          enable: true,
-          speed: 0.8,
-          opacityMin: 0.1,
-          sync: false
-        }
+        value: { min: 0.1, max: 1 },
+        animation: { enable: true, speed: 0.8, startValue: "random", sync: false }
       },
       size: {
-        value: {
-          min: 0.1,
-          max: 3
-        },
-        random: true,
-        animation: {
-          enable: true,
-          speed: 5,
-          startValue: "random",
-          sync: false
-        }
-      },
-      lineLinked: {
-        enable: false,
-        distance: 150,
-        color: "#ffffff",
-        opacity: 0.4,
-        width: 1
+        value: { min: 0.1, max: 3 },
+        animation: { enable: true, speed: 5, startValue: "random", sync: false }
       },
       move: {
         enable: true,
         speed: 2,
         direction: "top-right",
-        random: false,
-        straight: false,
-        outMode: "out",
-        bounce: false,
-        attract: {
-          distance: 200,
-          enable: true,
-          rotateX: 600,
-          rotateY: 1200
-        }
+        outModes: { default: "out" }
+      },
+      attract: {
+        enable: true,
+        distance: 200,
+        rotate: { x: 600, y: 1200 }
       }
     },
     interactivity: {
-      detectOn: "canvas",
+      detectsOn: "window",
       events: {
-        onHover: {
-          enable: true,
-          mode: "repulse"
-        },
-        onClick: {
-          enable: true,
-          mode: "push"
-        },
-        resize: true
+        onHover: { enable: true, mode: "repulse" },
+        onClick: { enable: true, mode: "push" }
       },
       modes: {
-        grab: {
-          distance: 400,
-          lineLinked: {
-            opacity: 1
-          }
-        },
-        bubble: {
-          distance: 400,
-          size: 40,
-          duration: 2,
-          opacity: 8,
-          speed: 3
-        },
-        repulse: {
-          distance: 60,
-          duration: 0.4
-        },
-        push: {
-          particlesNb: 4
-        },
-        remove: {
-          particlesNb: 2
-        }
+        repulse: { distance: 60, duration: 0.4 },
+        push: { quantity: 4 }
       }
-    },
-    detectRetina: false, // true, makes Firefox laggy
-  };
-
-  const particlesLoaded = async container => {
-    // console.log("Particles container loaded", container);
+    }
   };
 </script>
