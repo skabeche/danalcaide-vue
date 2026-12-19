@@ -4,7 +4,7 @@
 </template>
 
 <script setup>
-  import { watchEffect, ref, computed } from 'vue'
+  import { watchEffect, ref } from 'vue'
   import { useI18n } from "vue-i18n"
   import { useHead } from '@unhead/vue'
   import { VueLenis, useLenis } from 'lenis/vue'
@@ -16,25 +16,19 @@
   const { t } = useI18n()
   const lenisRef = ref()
 
-  useHead({
-    htmlAttrs: {
-      lang: computed(() => t('languages.code')),
-    },
-    title: computed(() => `Dan Alcaide · ${t('meta.title')}`),
-    meta: [
-      {
-        name: 'description',
-        content: computed(() => t('meta.description')),
-      },
-      {
-        property: 'og:title',
-        content: computed(() => `Dan Alcaide · ${t('meta.title')}`),
-      },
-      {
-        property: 'og:description',
-        content: computed(() => t('meta.description')),
-      },
-    ],
+  useHead(() => {
+    const title = `Dan Alcaide · ${t('meta.title')}`
+    const description = t('meta.description')
+
+    return {
+      htmlAttrs: { lang: t('languages.code') },
+      title,
+      meta: [
+        { name: 'description', content: description },
+        { property: 'og:title', content: title },
+        { property: 'og:description', content: description },
+      ],
+    }
   })
 
   // GSAP/Lenis integration.
