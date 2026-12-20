@@ -20,7 +20,7 @@
             </ul>
             <ul class="projects flex sm:flex-row flex-wrap gap-x-4 [&_a]:font-light">
               <li v-for="project in projects" :key="project.name" class="relative not-last:after:content-['·'] after:absolute after:ml-1.5 last:not">
-                <a :href="`https://${project.web}`" target="_blank" :data-text="project.name" :aria-label="`Go to the website ${project.name}`">{{ project.name }}</a>
+                <a :href="`https://${project.web}`" target="_blank" :data-text="project.name" :aria-label="t('aria.projectLink', { name: project.name })">{{ project.name }}</a>
               </li>
             </ul>
           </div>

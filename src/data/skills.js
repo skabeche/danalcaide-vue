@@ -13,7 +13,7 @@ export function useSkills() {
     'Nuxt',
     'React',
     'Next.js',
-    'Gsap',
+    'GSAP',
     'jQuery',
     'Drupal',
     'WordPress/Bedrock',

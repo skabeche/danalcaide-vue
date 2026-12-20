@@ -9,6 +9,15 @@
     "description": "Web Developer who loves music and movies."
   },
   "aria": {
+    "languageSwitcher": "Language switcher",
+    "projectLink": "Go to the website {name}",
+    "email": "Say hi via email",
+    "github": "Check my GitHub profile",
+    "linkedin": "Check my LinkedIn profile",
+    "wikipedia": "Read more about hummingbirds on Wikipedia",
+    "music": "I like music",
+    "coffee": "I like coffee",
+    "movies": "I like movies",
     "awwwardsLink": "Go to the Skizophonic candidature on Awwwards",
     "skizophonicLink": "Go to the Skizophonic website",
     "timelineLink": "See more about this timeline point"
@@ -68,7 +77,7 @@
     "social": "Say hi",
     "text": "Hummingbirds are birds native to the Americas and constitute the biological family Trochilidae which are among the smallest of birds. They are known as hummingbirds because of the humming sound created by their beating wings which flap at high frequencies audible to humans.",
     "linkText": "https://en.wikipedia.org/wiki/Hummingbird",
-    "code": "Code on Github",
+    "code": "Code on GitHub",
     "ingredients": "Made with"
   },
   "404": {

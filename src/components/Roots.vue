@@ -6,13 +6,13 @@
     </div>
     <div ref="container" @mousemove="applyMouseParallaxRoots" @mouseleave="resetMouseParallaxRoots" class="roots-container absolute w-full h-full">
       <div class="root root1 absolute top-0 left-0 w-full h-full origin-top">
-        <img src="/images/root1.svg" alt="root" loading="lazy">
+        <img src="/images/root1.svg" alt="" loading="lazy">
       </div>
       <div class="root root2 absolute top-0 left-[22%] w-full h-full opacity-70 filter-[blur(1.4px)] origin-top">
-        <img src="/images/root2.svg" alt="root" loading="lazy">
+        <img src="/images/root2.svg" alt="" loading="lazy">
       </div>
       <div class="root root3 absolute top-0 left-[36%] w-1/2 h-full opacity-60 filter-[blur(2px)] origin-top">
-        <img src="/images/root2.svg" alt="root" loading="lazy">
+        <img src="/images/root2.svg" alt="" loading="lazy">
       </div>
     </div>
   </div>

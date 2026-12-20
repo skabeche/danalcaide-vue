@@ -1,27 +1,33 @@
 <template>
   <a href="#" @click.prevent="openModal">{{ linkText }}</a>
-  <dialog ref="dialogRef" @click="closeDialog" class="p-4 md:p-10 w-[95vw] lg:w-fit bg-white border-4 border-black rounded-lg overflow-y-auto" :aria-label="$t('components.dialog.close')">
-    <button @click="closeModal" class="absolute top-3 right-4 cursor-pointer hover:text-gray-700 hover:rotate-90 motion-reduce:hover:rotate-0 transition-transform duration-400" aria-label="Close dialog">
+  <dialog ref="dialogRef" :aria-labelledby="titleId" @click="closeDialog" class="p-4 md:p-10 w-[95vw] lg:w-fit bg-white border-4 border-black rounded-lg overflow-y-auto">
+    <button @click="closeModal" class="absolute top-3 right-4 cursor-pointer hover:text-gray-700 hover:rotate-90 motion-reduce:hover:rotate-0 transition-transform duration-400" :aria-label="$t('components.dialog.close')">
       <X :size="36" />
     </button>
     <div class="prose-sm md:prose prose-h1:font-alternateGothic2 prose-h1:text-3xl! prose-h1:uppercase prose-h1:w-[90%] prose-h1:mb-0 prose-a:no-underline text-pretty">
+      <h1 :id="titleId">{{ title }}</h1>
       <slot />
-      <a href="#" @click.prevent="closeModal" :aria-label="$t('components.dialog.close')">{{ $t('components.dialog.backLink') }}</a>
+      <a href="#" @click.prevent="closeModal">{{ $t('components.dialog.backLink') }}</a>
     </div>
   </dialog>
 </template>
 
 <script setup>
-  import { useTemplateRef } from "vue";
+  import { useId, useTemplateRef } from "vue";
   import { X } from 'lucide-vue-next';
 
-  const props = defineProps({
+  defineProps({
+    title: {
+      type: String,
+      required: true
+    },
     linkText: {
       type: String,
       required: true
     }
   })
 
+  const titleId = useId();
   const dialogRef = useTemplateRef('dialogRef');
 
   const openModal = () => {

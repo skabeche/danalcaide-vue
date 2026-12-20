@@ -11,13 +11,12 @@
 
     <div ref="footerContentRef" class="footer-content container">
       <div class="relative lg:w-1/2 py-20 lg:py-40">
-        <p>{{ $t('footer.social') }} <a href="mailto:info@danalcaide.com" aria-label="Say hi via email">info@danalcaide.com</a> · <a href="https://github.com/skabeche" aria-label="Check my Github profile">Github</a> · <a href="https://www.linkedin.com/in/danalc" aria-label="Check my Linkedin profile">Linkedin</a></p>
-        <p>{{ $t('footer.text') }} <a :href="$t('footer.linkText')" target="_blank" aria-label="Read more about hummingbirds on Wikipedia">Wikipedia</a>.</p>
+        <p>{{ $t('footer.social') }} <a href="mailto:info@danalcaide.com" :aria-label="$t('aria.email')">info@danalcaide.com</a> · <a href="https://github.com/skabeche" :aria-label="$t('aria.github')">GitHub</a> · <a href="https://www.linkedin.com/in/danalc" :aria-label="$t('aria.linkedin')">LinkedIn</a></p>
+        <p>{{ $t('footer.text') }} <a :href="$t('footer.linkText')" target="_blank" :aria-label="$t('aria.wikipedia')">Wikipedia</a>.</p>
         <p>
           &copy;{{ currentYear }} Dan Alcaide ·
           <a href="https://github.com/skabeche/danalcaide-vue">{{ $t('footer.code') }}</a> ·
-          <Dialog :linkText="$t('privacy.linkText')">
-            <h1>{{ $t('privacy.title') }}</h1>
+          <Dialog :linkText="$t('privacy.linkText')" :title="$t('privacy.title')">
             <p>{{ $t('privacy.p1') }}</p>
             <p>{{ $t('privacy.p2') }}</p>
             <p>{{ $t('privacy.p3') }}</p>
@@ -25,13 +24,13 @@
           </Dialog> ·
           {{ $t('footer.ingredients') }}
           <span class="inline-flex gap-x-2 [&_svg]:inline-block">
-            <a href="https://youtu.be/pDIDo4kJIsU" target="_blank" aria-label="I like music">
+            <a href="https://youtu.be/pDIDo4kJIsU" target="_blank" :aria-label="$t('aria.music')">
               <Music :size="20" :stroke-width="1.75" />
             </a>
-            <a href="https://www.amazon.co.uk/Morning-Vietnam-Fresh-Promptly-Delivered/dp/B00TO0PCNM" target="_blank" aria-label="I like coffee">
+            <a href="https://www.amazon.co.uk/Morning-Vietnam-Fresh-Promptly-Delivered/dp/B00TO0PCNM" target="_blank" :aria-label="$t('aria.coffee')">
               <Coffee :size="20" :stroke-width="1.75" />
             </a>
-            <a href="https://www.imdb.com/title/tt0082198" target="_blank" aria-label="I like movies">
+            <a href="https://www.imdb.com/title/tt0082198" target="_blank" :aria-label="$t('aria.movies')">
               <Popcorn :size="20" :stroke-width="1.75" />
             </a>
           </span>

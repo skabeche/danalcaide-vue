@@ -1,8 +1,8 @@
 <template>
-  <nav aria-label="Language switcher">
+  <nav :aria-label="$t('aria.languageSwitcher')">
     <ul class="absolute flex gap-2 -mt-1 text-sm uppercase">
-      <li v-for="(locale, index) in $i18n.availableLocales" :key="`locale-${locale}`">
-        <RouterLink :to="locale" :title="$t('languages.' + locale)" :lang="locale" :aria-label="$t('languages.' + locale)">
+      <li v-for="locale in $i18n.availableLocales" :key="`locale-${locale}`">
+        <RouterLink :to="`/${locale}`" :title="$t('languages.' + locale)" :lang="locale" :aria-label="$t('languages.' + locale)">
           {{ locale }}
         </RouterLink>
       </li>

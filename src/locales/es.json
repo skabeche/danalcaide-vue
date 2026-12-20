@@ -9,9 +9,18 @@
     "description": "Desarrollador Web fascinado por la música y el cine."
   },
   "aria": {
+    "languageSwitcher": "Selector de idioma",
+    "projectLink": "Visitar el sitio web de {name}",
+    "email": "Dime hola por correo electrónico",
+    "github": "Visita mi perfil de GitHub",
+    "linkedin": "Visita mi perfil de LinkedIn",
+    "wikipedia": "Leer más sobre los colibríes en Wikipedia",
+    "music": "Me gusta la música",
+    "coffee": "Me gusta el café",
+    "movies": "Me gusta el cine",
     "awwwardsLink": "Ir a la candidatura de Skizophonic en Awwwards",
     "skizophonicLink": "Ir al sitio web de Skizophonic",
-    "timelineLink": "Ver más sobre este punto de la linea de tiempo"
+    "timelineLink": "Ver más sobre este punto de la línea de tiempo"
   },
   "preloader": {
     "loading": "cargando",
@@ -66,9 +75,9 @@
   },
   "footer": {
     "social": "Dime hola",
-    "text": "Colibrí es un género de aves apodiformes originarias de América y pertenecientes a la subfamilia de los troquilinos (Trochilinae) las cuáles tienen un tamaño que oscila entre 9,5 y 15 cm, y un peso de 4,8 a 8,5 g. Tienen cola amplia, bifurcada o redondeada. El pico es negro y delgado, relativamente largo y curvado, y tienen una larga lengua en forma tubular.",
+    "text": "Colibrí es un género de aves apodiformes originarias de América y pertenecientes a la subfamilia de los troquilinos (Trochilinae) las cuales tienen un tamaño que oscila entre 9,5 y 15 cm, y un peso de 4,8 a 8,5 g. Tienen cola amplia, bifurcada o redondeada. El pico es negro y delgado, relativamente largo y curvado, y tienen una larga lengua en forma tubular.",
     "linkText": "https://es.wikipedia.org/wiki/Colibri",
-    "code": "Código en Github",
+    "code": "Código en GitHub",
     "ingredients": "Hecho con"
   },
   "404": {
@@ -86,7 +95,7 @@
   },
   "components": {
     "dialog": {
-      "close": "Cerrar diálogo'",
+      "close": "Cerrar diálogo",
       "backLink": "Volver a la página"
     }
   }
