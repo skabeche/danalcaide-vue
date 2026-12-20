@@ -34,10 +34,66 @@
   /* Page loaded */
   html[data-page-loaded="true"] {
     .colibri-logo {
+      --flight: 5000ms 3200ms infinite;
       animation:
         anim-init-colibri-logo 500ms 2700ms forwards,
-        anim-colibri-fly 5000ms 3200ms infinite;
+        anim-colibri-fly var(--flight);
       opacity: 0;
+
+      :deep(.colibri-tail) {
+        transform-origin: 35% 60%;
+        animation: anim-tail-steer var(--flight);
+      }
+
+    }
+  }
+
+  /* Let the feathers trail each turn, then settle back under the body. */
+  @keyframes anim-tail-steer {
+
+    0%,
+    100% {
+      rotate: 0deg;
+    }
+
+    8% {
+      rotate: 12deg;
+    }
+
+    23% {
+      rotate: -8deg;
+    }
+
+    32% {
+      rotate: 6deg;
+    }
+
+    44% {
+      rotate: 2deg;
+    }
+
+    49% {
+      rotate: -12deg;
+    }
+
+    59% {
+      rotate: 25deg;
+    }
+
+    73% {
+      rotate: -12deg;
+    }
+
+    82% {
+      rotate: 7deg;
+    }
+
+    93% {
+      rotate: -12deg;
+    }
+
+    96% {
+      rotate: 4deg;
     }
   }
 
