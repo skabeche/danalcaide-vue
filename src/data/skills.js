@@ -16,7 +16,7 @@ export function useSkills() {
     'GSAP',
     'jQuery',
     'Drupal',
-    'WordPress/Bedrock',
+    'WordPress',
     'Craft CMS',
     'Tailwind',
     'Bootstrap',
