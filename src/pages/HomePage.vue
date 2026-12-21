@@ -81,6 +81,20 @@
       });
     });
 
+    gsap.fromTo(".bg-horizon",
+      {
+        "--horizon-offset": "0vh"
+      },
+      {
+        "--horizon-offset": "15vh",
+        ease: "none",
+        scrollTrigger: {
+          start: 0,
+          end: '+=100%',
+          scrub: true
+        }
+      });
+
     gsap.to(about.value, {
       yPercent: 40,
       scrollTrigger: {

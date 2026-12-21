@@ -1,6 +1,6 @@
 <template>
   <Header class="h-28" />
-  <main class="relative z-10 bg-horizon bg-position-[46%_50%] 4xl:bg-top bg-no-repeat overflow-hidden">
+  <main class="relative z-10 bg-horizon bg-position-[46%_calc(50%+var(--horizon-offset,0px))] 4xl:bg-position-[50%_var(--horizon-offset,0px)] bg-no-repeat overflow-hidden">
     <RouterView />
   </main>
   <Footer />
