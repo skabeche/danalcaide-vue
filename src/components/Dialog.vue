@@ -1,6 +1,8 @@
 <template>
   <a href="#" @click.prevent="openModal">{{ linkText }}</a>
-  <dialog ref="dialogRef" :aria-labelledby="titleId" @click="closeDialog" class="p-4 md:p-10 w-[95vw] lg:w-fit bg-white border-4 border-black rounded-lg overflow-y-auto">
+  <dialog ref="dialogRef" :aria-labelledby="titleId" @click="closeDialog"
+    @pointermove="attractDialog" @pointerleave="resetDialog" @close="resetDialog"
+    class="p-4 md:p-10 w-[95vw] lg:w-fit bg-white border-4 border-black rounded-lg overflow-y-auto">
     <button @click="closeModal" class="absolute top-3 right-4 cursor-pointer hover:text-gray-700 hover:rotate-90 motion-reduce:hover:rotate-0 transition-transform duration-400" :aria-label="$t('components.dialog.close')">
       <X :size="36" />
     </button>
@@ -30,6 +32,21 @@
   const titleId = useId();
   const dialogRef = useTemplateRef('dialogRef');
 
+  function resetDialog() {
+    dialogRef.value.style.removeProperty('--pull');
+  }
+
+  function attractDialog(event) {
+    if (event.pointerType !== 'mouse' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    // Use the fixed viewport centre so movement doesn't feed back into the calculation.
+    const dialog = dialogRef.value;
+    const x = event.clientX - document.documentElement.clientWidth / 2;
+    const y = event.clientY - window.innerHeight / 2;
+    const pull = Math.min(0.035, 14 / Math.max(1, Math.hypot(x, y)));
+    dialog.style.setProperty('--pull', `${x * pull}px ${y * pull}px`);
+  }
+
   const openModal = () => {
     dialogRef.value.showModal();
   }
@@ -56,6 +73,7 @@
     transform: translate(-50%, -50%) scale(0.95);
     opacity: 0;
     transition:
+      translate 350ms cubic-bezier(.2, .85, .3, 1.15),
       display 500ms allow-discrete,
       overlay 500ms allow-discrete;
   }
@@ -68,6 +86,12 @@
     transition:
       background-color 500ms ease-out,
       backdrop-filter 500ms ease-out;
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) {
+    dialog[open] {
+      translate: var(--pull, 0 0);
+    }
   }
 
   /* Open animation */
