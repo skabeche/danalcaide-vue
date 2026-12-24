@@ -1,7 +1,7 @@
 <template>
   <footer ref="footerRef" class="relative h-dvh prose-lg leading-normal bg-gray-50">
 
-    <div ref="rootsRef" class="hidden lg:block absolute z-20 top-[75px] right-0 w-1/2 h-full">
+    <div ref="rootsRef" class="hidden lg:block absolute z-20 top-9 right-0 bottom-0 w-1/2">
       <Roots />
     </div>
 
@@ -46,10 +46,11 @@
 </template>
 
 <script setup>
-  import { useGsap } from '@/composables/useGsap'
   import { useTemplateRef } from "vue";
+  import { useGsap } from '@/composables/useGsap'
+  import { animateBranch } from './roots/rootGrowth'
   import { Music, Coffee, Popcorn } from 'lucide-vue-next';
-  import Roots from "@/components/Roots.vue";
+  import Roots from "./roots/Roots.vue";
   import Grass from "@/components/Grass.vue";
   import Dialog from "@/components/Dialog.vue";
   import { gsap } from "gsap"
@@ -75,15 +76,23 @@
       },
     });
 
-    gsap.from(roots.value, {
-      y: -50,
-      scaleY: 1.1,
-      scrollTrigger: {
-        trigger: roots.value,
-        // start: () => `top+=${window.visualViewport.height} center`,
-        start: "top center",
-        scrub: 2,
-        // markers: true,
+    gsap.matchMedia().add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
+      const growth = gsap.timeline({
+        scrollTrigger: {
+          trigger: footer.value,
+          start: 'top 75%',
+          end: 'top top',
+          scrub: 1.5,
+          // markers: true,
+        },
+        defaults: { ease: 'none' },
+      })
+
+      for (const mask of roots.value.querySelectorAll('.root mask')) {
+        const delay = Number(mask.dataset.delay)
+        for (const path of mask.querySelectorAll('path')) {
+          animateBranch(growth, path, delay)
+        }
       }
     });
   });

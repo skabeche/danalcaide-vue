@@ -79,35 +79,35 @@
       duration: 0.3,
     })
 
-    tl
-      .add(loaderTween)
-      .to(logoSvgPaths, {
-        strokeDashoffset: 0,
-        duration: 1.1,
-        stagger: {
-          each: 0.06,
-          from: "random"
-        },
-      }, '<')
-      .to(logoSvgPaths, {
-        strokeDashoffset: (i, el) => -el.getTotalLength(),
-        duration: 1,
-        stagger: {
-          each: 0.05,
-          from: "random"
-        },
-        onComplete: () => {
-          gsap.set(logoSvgPaths, { stroke: 'transparent' })
-        }
-      })
-      .to(logoSvgPaths, {
-        fill: '#fff',
-        duration: .5,
-        stagger: {
-          each: 0.05,
-          from: "start"
-        },
-      }, '<')
+    // tl
+    //   .add(loaderTween)
+    //   .to(logoSvgPaths, {
+    //     strokeDashoffset: 0,
+    //     duration: 1.1,
+    //     stagger: {
+    //       each: 0.06,
+    //       from: "random"
+    //     },
+    //   }, '<')
+    //   .to(logoSvgPaths, {
+    //     strokeDashoffset: (i, el) => -el.getTotalLength(),
+    //     duration: 1,
+    //     stagger: {
+    //       each: 0.05,
+    //       from: "random"
+    //     },
+    //     onComplete: () => {
+    //       gsap.set(logoSvgPaths, { stroke: 'transparent' })
+    //     }
+    //   })
+    //   .to(logoSvgPaths, {
+    //     fill: '#fff',
+    //     duration: .5,
+    //     stagger: {
+    //       each: 0.05,
+    //       from: "start"
+    //     },
+    //   }, '<')
 
     function loaderAnimation() {
       if (document.readyState === "complete") {

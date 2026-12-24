@@ -5,32 +5,56 @@
       <div class="grass-roots absolute right-0 bottom-0 bg-grass-tree w-full h-[105px] bg-bottom bg-no-repeat"></div>
     </div>
     <div ref="container" @mousemove="applyMouseParallaxRoots" @mouseleave="resetMouseParallaxRoots" class="roots-container absolute w-full h-full">
-      <div class="root root1 absolute top-0 left-0 w-full h-full origin-top">
-        <img src="/images/root1.svg" alt="" loading="lazy">
-      </div>
-      <div class="root root2 absolute top-0 left-[22%] w-full h-full opacity-70 filter-[blur(1.4px)] origin-top">
-        <img src="/images/root2.svg" alt="" loading="lazy">
-      </div>
-      <div class="root root3 absolute top-0 left-[36%] w-1/2 h-full opacity-60 filter-[blur(2px)] origin-top">
-        <img src="/images/root2.svg" alt="" loading="lazy">
+      <div v-for="layer in layers" :key="layer.id" :class="layer.classes" class="root absolute h-full origin-top">
+        <svg class="w-full" :viewBox="`0 0 809.39 ${layer.height}`" aria-hidden="true">
+          <defs>
+            <mask :id="layer.id" :data-delay="layer.delay" maskUnits="userSpaceOnUse" x="0" y="0" width="810" :height="layer.height">
+              <g fill="none" stroke="white" stroke-linecap="round">
+                <g v-for="[start, width, d, pace] in layer.guides" :key="d">
+                  <path :d="d" :data-start="start" :data-pace="pace" :stroke-width="width" />
+                  <polygon fill="white" stroke="none" />
+                </g>
+              </g>
+            </mask>
+          </defs>
+          <image :href="layer.src" width="809.39" :height="layer.height" :mask="`url(#${layer.id})`" />
+        </svg>
       </div>
     </div>
   </div>
 </template>
 
 <script setup>
-  import { onBeforeUnmount, useTemplateRef } from 'vue';
+  import { onBeforeUnmount, useId, useTemplateRef } from 'vue';
   import { isFirefox } from "@/utils/browserDetect";
   import { gsap } from "gsap";
+  import { backgroundGuides, rootGuides } from './rootGuides'
+
+  const background = { src: '/images/root2.svg', height: 550.58 }
+  const layers = [
+    {
+      id: useId(), src: '/images/root1.svg', height: 378.41, guides: rootGuides, delay: 0,
+      classes: 'root1 top-9 left-0 w-full',
+    },
+    {
+      ...background, id: useId(), guides: backgroundGuides(), delay: 56,
+      classes: 'root2 top-10 left-[22%] w-full opacity-70 filter-[blur(1.4px)]',
+    },
+    {
+      ...background, id: useId(), guides: backgroundGuides(), delay: 112,
+      classes: 'root3 top-10 left-[36%] w-1/2 opacity-60 filter-[blur(2px)]',
+    },
+  ]
 
   const container = useTemplateRef('container');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   onBeforeUnmount(() => {
     gsap.killTweensOf(container.value.querySelectorAll('.root'));
   });
 
   const applyMouseParallaxRoots = (e) => {
     // Skip parallax on Firefox due to clunky animation
-    if (isFirefox()) return;
+    if (isFirefox() || reducedMotion.matches) return;
 
     const movement = 14;
     const target = e.currentTarget;
@@ -64,7 +88,7 @@
 
   const resetMouseParallaxRoots = (e) => {
     // Skip parallax on Firefox due to clunky animation
-    if (isFirefox()) return;
+    if (isFirefox() || reducedMotion.matches) return;
 
     gsap.to(e.currentTarget.querySelectorAll('.root'), {
       x: 0,
@@ -76,15 +100,15 @@
 </script>
 
 <style scoped>
-  .root1 img {
+  .root1 svg {
     animation: anim-root1 5000ms infinite ease-in-out;
   }
 
-  .root2 img {
+  .root2 svg {
     animation: anim-root2 3500ms infinite ease-in-out;
   }
 
-  .root3 img {
+  .root3 svg {
     animation: anim-root1 4400ms infinite ease-in-out;
   }
 
@@ -140,6 +164,18 @@
 
     90% {
       transform: skewX(3deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .root svg,
+    .grass-roots {
+      animation: none;
+    }
+
+    .root image {
+      mask: none;
     }
   }
 </style>
