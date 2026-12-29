@@ -48,7 +48,6 @@
 <script setup>
   import { useTemplateRef } from "vue";
   import { useGsap } from '@/composables/useGsap'
-  import { animateBranch } from './roots/rootGrowth'
   import { Music, Coffee, Popcorn } from 'lucide-vue-next';
   import Roots from "./roots/Roots.vue";
   import Grass from "@/components/Grass.vue";
@@ -91,7 +90,45 @@
       for (const mask of roots.value.querySelectorAll('.root mask')) {
         const delay = Number(mask.dataset.delay)
         for (const path of mask.querySelectorAll('path')) {
-          animateBranch(growth, path, delay)
+          const length = path.getTotalLength()
+          const radius = Number(path.getAttribute('stroke-width')) / 2
+          const padding = radius + 1
+          const start = Number(path.dataset.start)
+          const pace = Number(path.dataset.pace)
+          // Clear the dash padding before the scheduled junction.
+          const lead = Math.min(start, padding * pace)
+          const tip = path.nextElementSibling
+          growth.fromTo(path, {
+            strokeDasharray: `${length} ${length + 2 * padding}`,
+            strokeDashoffset: length + padding,
+          }, {
+            strokeDashoffset: 0,
+            duration: length * pace + lead,
+            ease: 'none',
+            onUpdate() {
+              const distance = (length + padding) * this.progress() - padding
+              const reach = Math.min(radius * 4.5, distance, length - distance)
+              if (radius <= 5 || reach <= radius) {
+                tip.removeAttribute('points')
+                return
+              }
+              // Follow the bend so the taper cannot cut straight across the fork.
+              const left = []
+              const right = []
+              let base = path.getPointAtLength(distance)
+              for (let i = 0; i < 4; i++) {
+                const next = path.getPointAtLength(distance + reach * (i + 1) / 4)
+                const angle = Math.atan2(next.y - base.y, next.x - base.x)
+                const width = radius * (1 - i / 4)
+                const x = width * Math.sin(angle)
+                const y = width * Math.cos(angle)
+                left.push([base.x - x, base.y + y])
+                right.unshift([base.x + x, base.y - y])
+                base = next
+              }
+              tip.setAttribute('points', [...left, [base.x, base.y], ...right].join(' '))
+            },
+          }, delay + start - lead)
         }
       }
     });
