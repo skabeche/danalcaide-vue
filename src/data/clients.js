@@ -1,9 +1,9 @@
 const clients = [
+  'Rapid Agency',
   'Highwire Press',
   'Science',
   'BMJ',
   'PNAS',
-  'Rapid Agency',
   'Pale Blue Dot',
   'Boojum',
   'Beannchor',
@@ -18,8 +18,8 @@ const clients = [
   'UJI',
   'Novio Caballo',
   'Casa Azahar',
-  // 'The Geological Society',
-  // 'AAP Publications',
+  'The Geological Society',
+  'AAP Publications',
   // 'Gran Hotel Peñíscola',
   '[...]',
 ];

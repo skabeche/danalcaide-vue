@@ -5,7 +5,7 @@
         <Clouds />
       </div>
 
-      <div class="container prose-lg md:prose-xl prose-h1:text-[clamp(3.6rem,8vw,5.6rem)] prose-h1:mb-0 prose-li:m-0 prose-li:p-0 prose-ul:pl-0 leading-relaxed mt-12 mb-[26rem] sm:mb-[22rem] lg:mb-[23rem] xl:mb-[21rem] 3xl:mb-[21rem] text-balance">
+      <div class="container prose-lg md:prose-xl prose-h1:text-[clamp(3.4rem,8vw,5.6rem)] prose-h1:mb-0 prose-li:m-0 prose-li:p-0 prose-ul:pl-0 leading-relaxed mt-12 mb-[26rem] sm:mb-[22rem] lg:mb-[23rem] xl:mb-[21rem] 3xl:mb-[21rem] text-balance">
         <h1 ref="titleRef" class="font-alternateGothic2 uppercase text-pretty" v-html="$t('yo.title')"></h1>
         <div class="lg:w-[60%]">
           <p>{{ $t('yo.text1') }}</p>
@@ -86,7 +86,7 @@
         "--horizon-offset": "0vh"
       },
       {
-        "--horizon-offset": "15vh",
+        "--horizon-offset": "5vh",
         ease: "none",
         scrollTrigger: {
           start: 0,
