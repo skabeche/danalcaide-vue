@@ -17,7 +17,7 @@
               </g>
             </mask>
           </defs>
-          <image :href="layer.src" width="809.39" :height="layer.height" :mask="`url(#${layer.id})`" />
+          <use class="root-shape" :href="`${layer.src}#silhouette`" :mask="`url(#${layer.id})`" />
         </svg>
       </div>
     </div>
@@ -100,6 +100,15 @@
 </script>
 
 <style scoped>
+  .root {
+    pointer-events: none;
+  }
+
+  .root-shape {
+    pointer-events: visiblePainted;
+    cursor: pointer;
+  }
+
   .root1 svg {
     animation: anim-root1 5000ms infinite ease-in-out;
   }
@@ -174,7 +183,7 @@
       animation: none;
     }
 
-    .root image {
+    .root-shape {
       mask: none;
     }
   }

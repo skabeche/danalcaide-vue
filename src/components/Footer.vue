@@ -76,7 +76,8 @@
     });
 
     gsap.matchMedia().add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
-      const growth = gsap.timeline({
+      const scroll = gsap.timeline({
+        defaults: { ease: 'none' },
         scrollTrigger: {
           trigger: footer.value,
           start: 'top 75%',
@@ -84,11 +85,39 @@
           scrub: 1.5,
           // markers: true,
         },
-        defaults: { ease: 'none' },
       })
 
+      const cleanups = []
       for (const mask of roots.value.querySelectorAll('.root mask')) {
         const delay = Number(mask.dataset.delay)
+        const growth = gsap.timeline({ paused: true })
+        const state = {
+          time: 0,
+          fraction: 1 // Growth multiplier
+        }
+        const render = () => growth.time(state.time * state.fraction)
+        const shape = mask.ownerSVGElement.querySelector('.root-shape')
+        let recoil
+
+        function contract() {
+          recoil?.kill()
+
+          recoil = gsap
+            .timeline({
+              onUpdate: render
+            })
+            .to(state, {
+              fraction: 0,
+              duration: 0.5,
+              ease: 'power2.out'
+            })
+            .to(state, {
+              fraction: 1,
+              duration: 3.6,
+              ease: 'sine.inOut'
+            })
+        }
+
         for (const path of mask.querySelectorAll('path')) {
           const length = path.getTotalLength()
           const radius = Number(path.getAttribute('stroke-width')) / 2
@@ -98,6 +127,7 @@
           // Clear the dash padding before the scheduled junction.
           const lead = Math.min(start, padding * pace)
           const tip = path.nextElementSibling
+
           growth.fromTo(path, {
             strokeDasharray: `${length} ${length + 2 * padding}`,
             strokeDashoffset: length + padding,
@@ -108,6 +138,7 @@
             onUpdate() {
               const distance = (length + padding) * this.progress() - padding
               const reach = Math.min(radius * 4.5, distance, length - distance)
+
               if (radius <= 5 || reach <= radius) {
                 tip.removeAttribute('points')
                 return
@@ -116,6 +147,7 @@
               const left = []
               const right = []
               let base = path.getPointAtLength(distance)
+
               for (let i = 0; i < 4; i++) {
                 const next = path.getPointAtLength(distance + reach * (i + 1) / 4)
                 const angle = Math.atan2(next.y - base.y, next.x - base.x)
@@ -126,11 +158,29 @@
                 right.unshift([base.x + x, base.y - y])
                 base = next
               }
+
               tip.setAttribute('points', [...left, [base.x, base.y], ...right].join(' '))
             },
-          }, delay + start - lead)
+          }, start - lead)
         }
+
+        const duration = growth.duration()
+
+        scroll.to(state, {
+          time: duration,
+          duration,
+          ease: 'none',
+          onUpdate: render
+        }, delay)
+
+        shape.addEventListener('click', contract)
+        cleanups.push(() => {
+          shape.removeEventListener('click', contract)
+          recoil?.kill()
+        })
       }
+
+      return () => cleanups.forEach(cleanup => cleanup())
     });
   });
 </script>
