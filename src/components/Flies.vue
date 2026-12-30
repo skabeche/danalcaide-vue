@@ -35,7 +35,7 @@
       }
     },
     interactivity: {
-      detectsOn: "window",
+      detectsOn: "canvas",
       events: {
         onHover: { enable: true, mode: "repulse" },
         onClick: { enable: true, mode: "push" }

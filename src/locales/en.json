@@ -74,6 +74,7 @@
     }
   },
   "footer": {
+    "reducedMotion": "*Some garden animations are reduced to match your motion preference. To enjoy the full animation experience, you can turn off reduced motion in your device settings.",
     "social": "Say hi",
     "text": "Hummingbirds are birds native to the Americas and constitute the biological family Trochilidae which are among the smallest of birds. They are known as hummingbirds because of the humming sound created by their beating wings which flap at high frequencies audible to humans.",
     "linkText": "https://en.wikipedia.org/wiki/Hummingbird",

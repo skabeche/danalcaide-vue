@@ -35,6 +35,7 @@
             </a>
           </span>
         </p>
+        <p class="hidden motion-reduce:block text-sm">{{ $t('footer.reducedMotion') }}</p>
       </div>
     </div>
 
